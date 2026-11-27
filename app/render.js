@@ -21,6 +21,7 @@ export function cardHTML(d) {
     <p class="card-price"><span class="sale">${money(d.sale)}</span> <s class="usual">${money(d.usual)}</s> <span class="pct">−${pct}%</span> <span class="card-save">save ${money(saving(d))}</span></p>
     <p class="card-signal"><span class="badge ${meta.cls}">${meta.label} · ${meta.tag}</span></p>
     <p class="card-evidence">${esc(d.evidence)}</p>
+    ${d.note ? `<p class="card-note">${esc(d.note)}</p>` : ''}
     <p class="card-checked">Checked ${CHECKED} · Source: ${esc(d.source)}</p>
     <a class="card-link" href="${esc(d.url)}" target="_blank" rel="noopener">View at ${esc(d.store)} →</a>
   </article>`;

@@ -24,7 +24,16 @@ function syncControls() {
   });
 }
 
+function filtersActive() {
+  return state.q.trim() !== '' || state.cat !== 'All' || state.store !== 'All' || state.min > 0 || state.signal !== 'All';
+}
+
 function renderAll() {
+  // The Best of the day strip is curation, not part of the filtered list:
+  // hide it (and the compare banner beside it) while a filter or search
+  // is active, so a filtered view cannot be misread as unfiltered.
+  const sec = $('best-section');
+  if (sec) sec.hidden = filtersActive();
   renderBestOfDay($('best'));
   renderCompare($('compare'));
   renderCounts($('tally'));
@@ -59,7 +68,7 @@ function buildChips() {
     b.addEventListener('click', () => {
       state.cat = cat;
       syncControls();
-      renderGrid($('grid'), $('count'), state);
+      renderAll();
     });
     wrap.appendChild(b);
   });
@@ -88,23 +97,23 @@ function buildSortOptions() {
 function bindControls() {
   $('q').addEventListener('input', (e) => {
     state.q = e.target.value;
-    renderGrid($('grid'), $('count'), state);
+    renderAll();
   });
   $('store').addEventListener('change', (e) => {
     state.store = e.target.value;
-    renderGrid($('grid'), $('count'), state);
+    renderAll();
   });
   $('min').addEventListener('change', (e) => {
     state.min = Number(e.target.value) || 0;
-    renderGrid($('grid'), $('count'), state);
+    renderAll();
   });
   $('signal').addEventListener('change', (e) => {
     state.signal = e.target.value;
-    renderGrid($('grid'), $('count'), state);
+    renderAll();
   });
   $('sort').addEventListener('change', (e) => {
     state.sort = e.target.value;
-    renderGrid($('grid'), $('count'), state);
+    renderAll();
   });
 }
 
