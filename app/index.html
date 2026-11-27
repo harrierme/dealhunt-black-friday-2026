@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealHunt — 45 real Black Friday deals, checked today</title>
+<meta name="description" content="DealHunt: 45 real Black Friday deals at Amazon, Best Buy and Walmart, each checked 27 Nov 2026 with an honest verdict on whether it is really a deal.">
+<link rel="stylesheet" href="./style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23d64f1e'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='14' font-weight='bold' fill='white' text-anchor='middle'%3EDH%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap masthead-in">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">DH</span>
+      <div>
+        <h1>DealHunt</h1>
+        <p class="tagline">45 real Black Friday deals, checked today — with an honest verdict on each one.</p>
+      </div>
+    </div>
+    <div class="masthead-meta">
+      <p class="masthead-date">Black Friday · Fri 27 Nov 2026</p>
+      <p class="masthead-tally" id="tally"></p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="list-view">
+    <section class="controls" aria-label="Search and filter deals">
+      <div class="controls-row">
+        <input id="q" type="search" placeholder="Try: AirPods" aria-label="Search deals">
+        <select id="store" aria-label="Filter by store">
+          <option value="All">All stores</option>
+        </select>
+        <select id="min" aria-label="Filter by minimum discount">
+          <option value="0">Any discount</option>
+          <option value="30">30% or more</option>
+          <option value="40">40% or more</option>
+          <option value="50">50% or more</option>
+        </select>
+        <select id="signal" aria-label="Filter by deal signal">
+          <option value="All">Any signal</option>
+          <option value="low">True lows only</option>
+        </select>
+        <select id="sort" aria-label="Sort deals"></select>
+      </div>
+      <div class="cats" id="cats" role="group" aria-label="Filter by category"></div>
+      <p class="count" id="count"></p>
+    </section>
+
+    <section aria-label="Best of the day">
+      <div class="best-wrap"><span class="best-label">★ Best of the day</span><div class="best" id="best"></div></div>
+      <div class="compare" id="compare"></div>
+    </section>
+
+    <section aria-label="All deals">
+      <h2 class="section-title">All deals <span class="sort-note" id="sort-note"></span></h2>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section class="method" aria-label="How we check a deal">
+      <h2>How we check a deal</h2>
+      <p>Prices were read from store listings and named deal trackers (Slickdeals, Tom's Guide, PopSci,
+      9to5Mac, dealnews, GamesRadar and others) on 27 Nov 2026 and re-verified the same evening.
+      Discount % is always sale vs. usual price, computed from the two prices — never typed in.
+      Store links go to that store's own search for the product.</p>
+      <h3>What the signal means</h3>
+      <ul>
+        <li><span class="badge sig-low">TRUE LOW · Lowest ever</span> — the lowest price ever recorded for the product.</li>
+        <li><span class="badge sig-strong">STRONG · Great price</span> — a deep cut, a first-time drop, or a flagship rarely this cheap.</li>
+        <li><span class="badge sig-routine">ROUTINE · Typical sale</span> — a small cut, a price seen often, or a discount vs. a raised list price.</li>
+        <li><span class="badge sig-inflated">INFLATED · Check the list price</span> — the discount is measured against a list price that was raised first.</li>
+      </ul>
+      <p class="method-note">No deal here is invented: every product, store, price and link was shown by a
+      store or a deals source that names the store when it was checked. Prices move fast on Black Friday —
+      confirm the price at the store before you pay.</p>
+    </section>
+  </div>
+
+  <div id="detail-view" hidden></div>
+</main>
+
+<footer class="wrap foot">
+  <p>DealHunt — an independent deal finder. Store names are labels only; DealHunt is not affiliated
+  with Amazon, Best Buy or Walmart. Prices checked 27 Nov 2026, 22:55 WIB.</p>
+</footer>
+
+<script type="module" src="./main.js"></script>
+</body>
+</html>
